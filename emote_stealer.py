@@ -2,6 +2,11 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+emoteNameIds = [
+    ["cuwute",1323289783954309212],
+    ["hornybonk",1149509918584475690],
+    ["GG",1232042988776198209]
+]
 
 emoteIds = [
     795465869496549416,
@@ -56,3 +61,23 @@ urllib.request.install_opener(opener)
 # Get the emotes/stickers
 getEmotes(emoteIds)
 getStickers(stickerIds)
+
+
+def _getNamedEmote(emote_Name_id:int, emote_format:str):
+    emote_id_str= str(emote_Name_id[1])
+    emote_link="https://cdn.discordapp.com/emojis/"+emote_id_str+"."+emote_format + "?size=320&quality=lossless"
+    urllib.request.urlretrieve(emote_link, saveDir+"emojis/"+emote_Name_id[0]+"_"+emote_id_str+"."+emote_format)
+
+
+
+def getNamedEmotes (ids:list):
+    for emote_Name_id in ids:
+        try:
+            _getNamedEmote(emote_Name_id, "gif")
+        except urllib.error.HTTPError:
+            _getNamedEmote(emote_Name_id, "png")
+        finally:
+            print("successfully extracted " + str(emote_Name_id))
+
+
+getNamedEmotes(emoteNameIds)
